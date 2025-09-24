@@ -10,7 +10,14 @@ dotenv.config({ quiet: true });
 connectDB();
 
 const app = express();
-app.use(cors());
+app.use(cors(
+    { origin: "https://quiz-app-frontend-jade.vercel.app" ,
+    credentials: true ,
+    methods: ["GET","POST","PUT","DELETE"],
+    exposedHeaders:["Authorization"],
+    }));
+
+
 app.use(express.json());
 
 // ======== Routes Here ======== //
